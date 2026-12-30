@@ -46,20 +46,37 @@ export function WaterTrackerCard() {
           </p>
         </div>
 
-        {/* Soft glass water vessel */}
-        <div className="relative h-22 w-15 shrink-0 overflow-hidden rounded-[20px] border border-[#000000] bg-[#FFFFFF] shadow-inner">
+        {/* Animated blue water vessel */}
+        <div className="relative h-22 w-15 shrink-0 overflow-hidden rounded-[20px] border border-[#000000] bg-[#FFFFFF]">
           <motion.div
-            className="absolute right-0 bottom-0 left-0 bg-[#FFFFFF] "
+            className="absolute right-0 bottom-0 left-0"
             initial={{ height: 0 }}
-            animate={{ height: `${waterPct}%` }}
+            animate={{ height: `${Math.min(100, Math.max(0, waterPct))}%` }}
             transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
-          />
+            style={{
+              background: "linear-gradient(180deg, #60A5FA 0%, #3B82F6 55%, #2563EB 100%)",
+            }}
+          >
+            {/* Subtle animated surface wave */}
+            <motion.svg
+              viewBox="0 0 120 12"
+              preserveAspectRatio="none"
+              className="absolute -top-2.5 left-0 h-3 w-[200%]"
+              animate={{ x: ["0%", "-50%"] }}
+              transition={{ duration: 3.4, repeat: Infinity, ease: "linear" }}
+            >
+              <path
+                d="M0 6 Q 15 0, 30 6 T 60 6 T 90 6 T 120 6 V12 H0 Z"
+                fill="#60A5FA"
+              />
+            </motion.svg>
+          </motion.div>
           <div className="relative z-10 flex h-full w-full items-center justify-center">
             <Droplets
               className={
                 waterPct > 55
-                  ? "h-5 w-5 text-[#FFFFFF] drop-shadow-none"
-                  : "h-5 w-5 text-[#000000]"
+                  ? "h-5 w-5 text-[#FFFFFF]"
+                  : "h-5 w-5 text-[#2563EB]"
               }
             />
           </div>

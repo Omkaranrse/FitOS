@@ -70,10 +70,10 @@ export default function WaterPage() {
             value={waterPct}
             size={188}
             strokeWidth={14}
-            color="#000000"
-            trackColor="#FFFFFF"
+            color="#2563EB"
+            trackColor="#DBEAFE"
           >
-            <Droplets className="h-5 w-5 text-[#000000]" />
+            <Droplets className="h-5 w-5 text-[#2563EB]" />
             <span className="mt-1 text-3xl font-semibold text-[#000000] tabular-nums">
               {formatMlToLiters(waterTotalMl)}
             </span>
