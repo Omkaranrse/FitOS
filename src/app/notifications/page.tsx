@@ -51,10 +51,15 @@ export default function NotificationsPage() {
 
   useEffect(() => {
     const id = window.setTimeout(() => {
+      if (!sessionUser) {
+        setNotifications(DEMO_NOTIFICATIONS);
+        setUsingDemo(true);
+        return;
+      }
       void loadNotifications();
     }, 0);
     return () => window.clearTimeout(id);
-  }, [loadNotifications]);
+  }, [sessionUser, loadNotifications]);
 
   const handleSync = async () => {
     if (!sessionUser || syncing) return;
@@ -111,22 +116,18 @@ export default function NotificationsPage() {
         )}
       </div>
 
-      {usingDemo && <DemoFallbackBanner />}
+      {usingDemo && (
+        <DemoFallbackBanner
+          showSignIn={!sessionUser}
+          message={
+            !sessionUser
+              ? "Demo preview — see how proactive alerts work, then sign in to receive personalized notifications."
+              : undefined
+          }
+        />
+      )}
 
-      {!sessionUser ? (
-        <GlassCard className="py-10 text-center">
-          <p className="text-sm font-semibold text-[#000000]">
-            Sign in to view personalized notifications
-          </p>
-          <p className="mt-1 text-xs text-[#000000]">
-            Proactive alerts and action approvals are scoped strictly to your authenticated account.
-          </p>
-          <Button asChild className="mt-4">
-            <Link href="/login">Sign In</Link>
-          </Button>
-        </GlassCard>
-      ) : (
-        <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
           <AssistantActionsPanel onChanged={() => void loadNotifications()} />
 
           <div className="lg:col-span-12 flex items-center gap-2">
@@ -207,7 +208,6 @@ export default function NotificationsPage() {
             </div>
           )}
         </div>
-      )}
     </AppShell>
   );
 }

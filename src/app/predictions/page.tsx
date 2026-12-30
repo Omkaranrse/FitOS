@@ -16,6 +16,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { useWellness } from "@/features/wellness/wellness-provider";
 import { WeightForecastCard } from "@/features/predictions/components/weight-forecast-card";
+import { DemoFallbackBanner } from "@/components/shared/demo-fallback-banner";
 import { PREDICTION_DISCLAIMER } from "@/lib/predictions/prediction-safety";
 import {
   DEMO_GOAL_PROJECTIONS,
@@ -129,7 +130,15 @@ export default function PredictionsPage() {
 
   useEffect(() => {
     const id = window.setTimeout(() => {
-      if (!sessionUser) return;
+      if (!sessionUser) {
+        setWeight(DEMO_WEIGHT_FORECAST);
+        setNutrition(DEMO_NUTRITION_TREND);
+        setHydration(DEMO_HYDRATION_TREND);
+        setHabits(DEMO_HABIT_FORECAST);
+        setGoals(DEMO_GOAL_PROJECTIONS);
+        setScenarioResult(DEMO_SCENARIO_RESULT);
+        return;
+      }
       void loadAll();
       void runSimulation(DEFAULT_SCENARIO);
     }, 0);
@@ -171,19 +180,14 @@ export default function PredictionsPage() {
         )}
       </div>
 
-      {!sessionUser ? (
-        <GlassCard className="py-10 text-center">
-          <p className="text-sm font-semibold text-[#000000]">
-            Sign in to view forecasts from your real history
-          </p>
-          <p className="mt-1 text-xs text-[#000000]">
-            Predictions require real authenticated PostgreSQL records and never fabricate mock trends.
-          </p>
-          <Button asChild className="mt-4">
-            <Link href="/login">Sign In</Link>
-          </Button>
-        </GlassCard>
-      ) : loading && !weight ? (
+      {!sessionUser && (
+        <DemoFallbackBanner
+          showSignIn
+          message="Demo preview — explore forecasts and the What-If simulator, then sign in to track your real progress."
+        />
+      )}
+
+      {loading && !weight ? (
         <GlassCard className="flex items-center justify-center py-12 text-xs text-[#000000]">
           <Loader2 className="mr-2 h-4 w-4 animate-spin" />
           Computing deterministic forecasts...

@@ -71,10 +71,16 @@ export default function DailyPlanPage() {
 
   useEffect(() => {
     const id = window.setTimeout(() => {
+      if (!sessionUser) {
+        setPlan(DEMO_DAILY_PLAN);
+        setRecs(DEMO_RECOMMENDATIONS);
+        setUsingDemo(true);
+        return;
+      }
       void loadPlan();
     }, 0);
     return () => window.clearTimeout(id);
-  }, [loadPlan]);
+  }, [sessionUser, loadPlan]);
 
   const sendFeedback = async (recKey: string, feedbackType: FeedbackType) => {
     const res = await fetch(
@@ -106,21 +112,18 @@ export default function DailyPlanPage() {
         {feedbackNotice && <Badge variant="default">{feedbackNotice}</Badge>}
       </div>
 
-      {usingDemo && <DemoFallbackBanner />}
+      {usingDemo && (
+        <DemoFallbackBanner
+          showSignIn={!sessionUser}
+          message={
+            !sessionUser
+              ? "Demo preview — explore your daily plan, then sign in to enter your details and start tracking."
+              : undefined
+          }
+        />
+      )}
 
-      {!sessionUser ? (
-        <GlassCard className="py-10 text-center">
-          <p className="text-sm font-semibold text-[#000000]">
-            Sign in to generate your personalized daily plan
-          </p>
-          <p className="mt-1 text-xs text-[#000000]">
-            Unified daily planning reads your real PostgreSQL goals, habits, meals, and preferences.
-          </p>
-          <Button asChild className="mt-4">
-            <Link href="/login">Sign In</Link>
-          </Button>
-        </GlassCard>
-      ) : loading && !plan ? (
+      {loading && !plan ? (
         <GlassCard className="flex items-center justify-center py-12 text-xs text-[#000000]">
           <Loader2 className="mr-2 h-4 w-4 animate-spin" />
           Assembling your unified daily plan...
