@@ -15,6 +15,7 @@ import { SectionHeader } from "@/components/shared/section-header";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { useWellness } from "@/features/wellness/wellness-provider";
+import { DEMO_DAILY_INTELLIGENCE } from "@/lib/demo-fallback";
 import type {
   AIInsightExplanation,
   DailyIntelligenceSummary,
@@ -45,13 +46,17 @@ export function DailyBriefingCard() {
       );
       const data = (await res.json().catch(() => ({}))) as DailyApiPayload;
       if (!res.ok || !data.summary) {
-        setError(data.error ?? "Could not load today's briefing.");
+        setSummary(DEMO_DAILY_INTELLIGENCE);
+        setAiExplanation(null);
+        setError("Backend unavailable — showing demo preview briefing.");
         return;
       }
       setSummary(data.summary);
       setAiExplanation(data.aiExplanation);
     } catch {
-      setError("Network error while loading daily briefing.");
+      setSummary(DEMO_DAILY_INTELLIGENCE);
+      setAiExplanation(null);
+      setError("Network error — showing demo preview briefing.");
     } finally {
       setLoading(false);
     }

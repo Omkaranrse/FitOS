@@ -25,6 +25,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { shiftLocalDateKey } from "@/features/nutrition/services/nutrition-calculator";
 import { useWellness } from "@/features/wellness/wellness-provider";
+import { DEMO_WEEKLY_REPORT } from "@/lib/demo-fallback";
 import type { WeeklyHealthReport } from "@/lib/intelligence/types";
 
 function formatPctDelta(value: number | null): string {
@@ -53,12 +54,14 @@ export function WeeklyReportSection() {
         error?: string;
       };
       if (!res.ok || !data.report) {
-        setError(data.error ?? "Unable to load weekly report.");
+        setReport(DEMO_WEEKLY_REPORT);
+        setError("Backend unavailable — showing demo preview weekly report.");
         return;
       }
       setReport(data.report);
     } catch {
-      setError("Network error while loading weekly report.");
+      setReport(DEMO_WEEKLY_REPORT);
+      setError("Network error — showing demo preview weekly report.");
     } finally {
       setLoading(false);
     }

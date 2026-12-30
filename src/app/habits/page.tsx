@@ -19,6 +19,7 @@ import { SectionHeader } from "@/components/shared/section-header";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { useWellness } from "@/features/wellness/wellness-provider";
+import { DEMO_HABITS, DEMO_HABIT_METRICS } from "@/lib/demo-fallback";
 import { calculateHabitMetrics } from "@/lib/coaching/habit-calculator";
 import type {
   CheckInStatus,
@@ -93,7 +94,9 @@ export default function HabitsPage() {
         error?: string;
       };
       if (!hRes.ok) {
-        setError(hData.error ?? "Failed to load habits from cloud.");
+        setHabits(DEMO_HABITS);
+        setServerMetrics(DEMO_HABIT_METRICS);
+        setError("Backend unavailable — showing demo preview habits.");
         return;
       }
       setHabits(hData.habits ?? []);
@@ -107,7 +110,9 @@ export default function HabitsPage() {
         setRecommendations(cData.recommendations ?? []);
       }
     } catch {
-      setError("Network error while loading habits.");
+      setHabits(DEMO_HABITS);
+      setServerMetrics(DEMO_HABIT_METRICS);
+      setError("Network error — showing demo preview habits.");
     } finally {
       setLoading(false);
     }

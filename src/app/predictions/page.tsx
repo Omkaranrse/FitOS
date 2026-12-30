@@ -17,6 +17,14 @@ import { Button } from "@/components/ui/button";
 import { useWellness } from "@/features/wellness/wellness-provider";
 import { WeightForecastCard } from "@/features/predictions/components/weight-forecast-card";
 import { PREDICTION_DISCLAIMER } from "@/lib/predictions/prediction-safety";
+import {
+  DEMO_GOAL_PROJECTIONS,
+  DEMO_HABIT_FORECAST,
+  DEMO_HYDRATION_TREND,
+  DEMO_NUTRITION_TREND,
+  DEMO_SCENARIO_RESULT,
+  DEMO_WEIGHT_FORECAST,
+} from "@/lib/demo-fallback";
 import type {
   GoalProjectionItem,
   HabitForecast,
@@ -64,7 +72,12 @@ export default function PredictionsPage() {
         fetch("/api/predictions/goals"),
       ]);
       if (!wRes.ok) {
-        setError("Failed to load predictive forecasts.");
+        setWeight(DEMO_WEIGHT_FORECAST);
+        setNutrition(DEMO_NUTRITION_TREND);
+        setHydration(DEMO_HYDRATION_TREND);
+        setHabits(DEMO_HABIT_FORECAST);
+        setGoals(DEMO_GOAL_PROJECTIONS);
+        setError("Backend unavailable — showing demo preview forecasts.");
         return;
       }
       const wData = (await wRes.json()) as { weight: WeightForecast };
@@ -78,7 +91,12 @@ export default function PredictionsPage() {
       setHabits(hbData.habits);
       setGoals(gData.goals ?? []);
     } catch {
-      setError("Network error while loading predictions.");
+      setWeight(DEMO_WEIGHT_FORECAST);
+      setNutrition(DEMO_NUTRITION_TREND);
+      setHydration(DEMO_HYDRATION_TREND);
+      setHabits(DEMO_HABIT_FORECAST);
+      setGoals(DEMO_GOAL_PROJECTIONS);
+      setError("Network error — showing demo preview forecasts.");
     } finally {
       setLoading(false);
     }
@@ -97,7 +115,11 @@ export default function PredictionsPage() {
         if (res.ok) {
           const data = (await res.json()) as { scenario: ScenarioResult };
           setScenarioResult(data.scenario);
+        } else {
+          setScenarioResult(DEMO_SCENARIO_RESULT);
         }
+      } catch {
+        setScenarioResult(DEMO_SCENARIO_RESULT);
       } finally {
         setSimulating(false);
       }

@@ -17,6 +17,7 @@ import { SectionHeader } from "@/components/shared/section-header";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { useWellness } from "@/features/wellness/wellness-provider";
+import { DEMO_GOALS } from "@/lib/demo-fallback";
 import type {
   GoalCategory,
   GoalFrequency,
@@ -77,13 +78,15 @@ export default function GoalsPage() {
         error?: string;
       };
       if (!res.ok) {
-        setError(data.error ?? "Failed to load goals.");
+        setGoals(DEMO_GOALS);
+        setError("Backend unavailable — showing demo preview goals.");
         return;
       }
       setGoals(data.goals ?? []);
       setProfileTargets(data.profileTargets ?? null);
     } catch {
-      setError("Network error while loading goals.");
+      setGoals(DEMO_GOALS);
+      setError("Network error — showing demo preview goals.");
     } finally {
       setLoading(false);
     }

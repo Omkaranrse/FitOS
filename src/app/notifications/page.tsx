@@ -16,6 +16,8 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { useWellness } from "@/features/wellness/wellness-provider";
 import { AssistantActionsPanel } from "@/features/assistant/components/assistant-actions-panel";
+import { DemoFallbackBanner } from "@/components/shared/demo-fallback-banner";
+import { DEMO_NOTIFICATIONS } from "@/lib/demo-fallback";
 import type { AppNotificationRecord } from "@/lib/assistant/types";
 
 export default function NotificationsPage() {
@@ -23,17 +25,25 @@ export default function NotificationsPage() {
   const [notifications, setNotifications] = useState<AppNotificationRecord[]>([]);
   const [filter, setFilter] = useState<"all" | "unread">("all");
   const [loading, setLoading] = useState(false);
+  const [usingDemo, setUsingDemo] = useState(false);
   const [syncing, setSyncing] = useState(false);
 
   const loadNotifications = useCallback(async () => {
     if (!sessionUser) return;
     setLoading(true);
+    setUsingDemo(false);
     try {
       const res = await fetch("/api/assistant/notifications");
       if (res.ok) {
         const data = (await res.json()) as { notifications: AppNotificationRecord[] };
         setNotifications(data.notifications ?? []);
+      } else {
+        setNotifications(DEMO_NOTIFICATIONS);
+        setUsingDemo(true);
       }
+    } catch {
+      setNotifications(DEMO_NOTIFICATIONS);
+      setUsingDemo(true);
     } finally {
       setLoading(false);
     }
@@ -100,6 +110,8 @@ export default function NotificationsPage() {
           </Button>
         )}
       </div>
+
+      {usingDemo && <DemoFallbackBanner />}
 
       {!sessionUser ? (
         <GlassCard className="py-10 text-center">

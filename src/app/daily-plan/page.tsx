@@ -21,6 +21,8 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { useWellness } from "@/features/wellness/wellness-provider";
 import { AssistantActionsPanel } from "@/features/assistant/components/assistant-actions-panel";
+import { DemoFallbackBanner } from "@/components/shared/demo-fallback-banner";
+import { DEMO_DAILY_PLAN, DEMO_RECOMMENDATIONS } from "@/lib/demo-fallback";
 import type {
   FeedbackType,
   RankedRecommendation,
@@ -32,11 +34,13 @@ export default function DailyPlanPage() {
   const [plan, setPlan] = useState<UnifiedDailyPlan | null>(null);
   const [recs, setRecs] = useState<RankedRecommendation[]>([]);
   const [loading, setLoading] = useState(false);
+  const [usingDemo, setUsingDemo] = useState(false);
   const [feedbackNotice, setFeedbackNotice] = useState<string | null>(null);
 
   const loadPlan = useCallback(async () => {
     if (!sessionUser) return;
     setLoading(true);
+    setUsingDemo(false);
     try {
       const [planRes, recRes] = await Promise.all([
         fetch(`/api/daily-plan?dateKey=${encodeURIComponent(todayDateKey)}`),
@@ -45,11 +49,21 @@ export default function DailyPlanPage() {
       if (planRes.ok) {
         const d = (await planRes.json()) as { dailyPlan: UnifiedDailyPlan };
         setPlan(d.dailyPlan);
+      } else {
+        setPlan(DEMO_DAILY_PLAN);
+        setUsingDemo(true);
       }
       if (recRes.ok) {
         const r = (await recRes.json()) as { recommendations: RankedRecommendation[] };
         setRecs(r.recommendations ?? []);
+      } else {
+        setRecs(DEMO_RECOMMENDATIONS);
+        setUsingDemo(true);
       }
+    } catch {
+      setPlan(DEMO_DAILY_PLAN);
+      setRecs(DEMO_RECOMMENDATIONS);
+      setUsingDemo(true);
     } finally {
       setLoading(false);
     }
@@ -91,6 +105,8 @@ export default function DailyPlanPage() {
         </div>
         {feedbackNotice && <Badge variant="default">{feedbackNotice}</Badge>}
       </div>
+
+      {usingDemo && <DemoFallbackBanner />}
 
       {!sessionUser ? (
         <GlassCard className="py-10 text-center">
