@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="none">
+  <defs>
+    <radialGradient id="bg" cx="30%" cy="22%" r="85%">
+      <stop offset="0%" stop-color="#F7F8F3"/>
+      <stop offset="100%" stop-color="#E4ECE2"/>
+    </radialGradient>
+    <linearGradient id="matcha" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#87A97C"/>
+      <stop offset="55%" stop-color="#B9CFB0"/>
+      <stop offset="100%" stop-color="#F6F2EA"/>
+    </linearGradient>
+    <filter id="shadow" x="-15%" y="-15%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="12" stdDeviation="14" flood-color="#26382E" flood-opacity="0.14"/>
+    </filter>
+  </defs>
+  <rect width="400" height="400" fill="url(#bg)"/>
+  <circle cx="320" cy="86" r="82" fill="#DCE8DC" opacity="0.5"/>
+  <circle cx="80" cy="326" r="76" fill="#D8C6AE" opacity="0.32"/>
+  <!-- Small apple & almond butter plate -->
+  <g filter="url(#shadow)">
+    <circle cx="256" cy="244" r="86" fill="#FAF8F3" stroke="#FFFFFF" stroke-width="4"/>
+  </g>
+  <circle cx="256" cy="244" r="68" fill="#F2EFE8"/>
+  <!-- Green apple slices -->
+  <path d="M214 232 A40 40 0 0 1 272 204 L248 242 Z" fill="#F4F6EC" stroke="#8EAF6D" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M222 260 A40 40 0 0 1 280 232 L254 270 Z" fill="#F4F6EC" stroke="#7A9D5A" stroke-width="6" stroke-linejoin="round"/>
+  <!-- Almond butter dollop -->
+  <ellipse cx="272" cy="276" rx="22" ry="15" fill="#C49A6C"/>
+  <ellipse cx="270" cy="272" rx="14" ry="8" fill="#D4AE84" opacity="0.65"/>
+  <!-- Raw almonds -->
+  <g fill="#A67C52">
+    <ellipse cx="212" cy="276" rx="10" ry="6" transform="rotate(-24 212 276)"/>
+    <ellipse cx="228" cy="288" rx="9" ry="5.5" transform="rotate(18 228 288)"/>
+    <ellipse cx="204" cy="256" rx="8.5" ry="5" transform="rotate(42 204 256)"/>
+  </g>
+  <!-- Iced Matcha glass (top-down editorial) -->
+  <g filter="url(#shadow)">
+    <circle cx="136" cy="148" r="72" fill="#FFFFFF" fill-opacity="0.72" stroke="#FFFFFF" stroke-width="4"/>
+  </g>
+  <circle cx="136" cy="148" r="60" fill="url(#matcha)"/>
+  <!-- Ice cubes -->
+  <rect x="108" y="118" width="26" height="24" rx="7" transform="rotate(-14 121 130)" fill="#FFFFFF" fill-opacity="0.52"/>
+  <rect x="142" y="138" width="28" height="26" rx="8" transform="rotate(18 156 151)" fill="#FFFFFF" fill-opacity="0.46"/>
+  <rect x="114" y="156" width="22" height="20" rx="6" transform="rotate(8 125 166)" fill="#FFFFFF" fill-opacity="0.38"/>
+  <!-- Foam swirl -->
+  <path d="M98 142 Q132 108 172 138" stroke="#FAFBF7" stroke-width="5" stroke-linecap="round" opacity="0.65"/>
+</svg>

@@ -1,0 +1,705 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ============================================================================
+// Authentication (Auth.js v5 compatible)
+// ============================================================================
+
+model User {
+  id            String    @id @default(uuid()) @db.Uuid
+  name          String
+  email         String    @unique
+  passwordHash  String?
+  emailVerified DateTime?
+  image         String?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  accounts       Account[]
+  sessions       Session[]
+  healthProfile  UserHealthProfile?
+  customFoods    CustomFood[]
+  mealLogs       MealLog[]
+  foodPreference FoodPreference?
+  weightLogs     WeightLog[]
+  hydrationLogs  HydrationLog[]
+  workoutLogs    WorkoutLog[]
+  sleepLogs      SleepLog[]
+  mealPlans       MealPlan[]
+  groceryLists    GroceryList[]
+  aiConversations AIConversation[]
+  healthInsights          HealthInsight[]
+  healthBriefings         HealthBriefing[]
+  userGoals               UserGoal[]
+  userHabits              UserHabit[]
+  habitCheckIns           HabitCheckIn[]
+  coachingRecommendations  CoachingRecommendation[]
+  personalizationPrefs     UserPersonalizationPreference[]
+  recommendationFeedbacks  RecommendationFeedback[]
+  assistantActions         AssistantActionProposal[]
+  notifications            AppNotification[]
+  migrations               DataMigrationRecord[]
+}
+
+model Account {
+  id                String  @id @default(uuid()) @db.Uuid
+  userId            String  @db.Uuid
+  type              String
+  provider          String
+  providerAccountId String
+  refresh_token     String? @db.Text
+  access_token      String? @db.Text
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String? @db.Text
+  session_state     String?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+  @@index([userId])
+}
+
+model Session {
+  id           String   @id @default(uuid()) @db.Uuid
+  sessionToken String   @unique
+  userId       String   @db.Uuid
+  expires      DateTime
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model VerificationToken {
+  identifier String
+  token      String   @unique
+  expires    DateTime
+
+  @@unique([identifier, token])
+}
+
+// ============================================================================
+// Personalized Health Profile (Milestone 2 schema)
+// ============================================================================
+
+model UserHealthProfile {
+  id                      String   @id @default(uuid()) @db.Uuid
+  userId                  String   @unique @db.Uuid
+  onboardingCompleted     Boolean  @default(true)
+  onboardingCompletedAt   DateTime @default(now())
+
+  // Personal & measurements
+  displayName             String
+  age                     Int
+  biologicalSex           String
+  heightCm                Float
+  weightKg                Float
+  targetWeightKg          Float
+
+  // Goals & lifestyle
+  primaryGoal             String
+  targetTimelineWeeks     Int?
+  activityLevel           String
+  occupation              String
+  workoutFrequencyPerWeek Int
+  workoutExperience       String
+  wakeUpTime              String
+  sleepTime               String
+  workSchedule            String
+  workoutTiming           String
+
+  // Dietary & health considerations
+  foodPreference          String
+  eggsPreference          String
+  allergies               String[]
+  dietaryRestrictions     String[]
+  dislikedFoods           String[]
+  cuisinePreferences      String[]
+  foodBudget              String
+  healthConditions        String[]
+  healthNotes             String   @default("")
+
+  // Calculated targets (deterministic server output)
+  bmi                     Float
+  bmiCategory             String
+  estimatedBmr            Int
+  estimatedTdee           Int
+  targetCalories          Int
+  proteinGrams            Int
+  carbsGrams              Int
+  fatGrams                Int
+  waterMl                 Int
+  dailySteps              Int
+  sleepHours              Float
+  formulaVersion          String
+  calculatedTargetsJson   Json
+
+  createdAt               DateTime @default(now())
+  updatedAt               DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+// ============================================================================
+// Public Food Catalog (Seeded, Separate from User Custom Foods)
+// ============================================================================
+
+model Food {
+  id              String   @id
+  name            String
+  normalizedName  String
+  aliases         String[]
+  category        String
+  cuisine         String
+  description     String
+  prepState       String
+  servingSize     Float
+  servingUnit     String
+  caloriesPer100g Decimal  @db.Decimal(8, 2)
+  proteinPer100g  Decimal  @db.Decimal(8, 2)
+  carbsPer100g    Decimal  @db.Decimal(8, 2)
+  fatPer100g      Decimal  @db.Decimal(8, 2)
+  fiberPer100g    Decimal? @db.Decimal(8, 2)
+  sugarPer100g    Decimal? @db.Decimal(8, 2)
+  source          String
+  sourceReference String?
+  isVerified      Boolean  @default(false)
+  dietaryTags     String[]
+  allergens       String[]
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  servings  FoodServing[]
+  mealItems MealLogItem[]
+
+  @@index([normalizedName])
+  @@index([category])
+}
+
+model FoodServing {
+  id              String  @id
+  foodId          String
+  label           String
+  unit            String
+  equivalentGrams Decimal @db.Decimal(8, 2)
+  isApproximate   Boolean @default(false)
+
+  food Food @relation(fields: [foodId], references: [id], onDelete: Cascade)
+
+  @@index([foodId])
+}
+
+// ============================================================================
+// User-Owned Custom Foods
+// ============================================================================
+
+model CustomFood {
+  id              String   @id @default(uuid()) @db.Uuid
+  userId          String   @db.Uuid
+  externalKey     String?
+  name            String
+  normalizedName  String
+  category        String
+  cuisine         String
+  description     String   @default("")
+  servingSize     Float
+  servingUnit     String
+  caloriesPer100g Decimal  @db.Decimal(8, 2)
+  proteinPer100g  Decimal  @db.Decimal(8, 2)
+  carbsPer100g    Decimal  @db.Decimal(8, 2)
+  fatPer100g      Decimal  @db.Decimal(8, 2)
+  fiberPer100g    Decimal? @db.Decimal(8, 2)
+  sugarPer100g    Decimal? @db.Decimal(8, 2)
+  dietaryTags     String[]
+  allergens       String[]
+  isVerified      Boolean  @default(false)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  user      User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  mealItems MealLogItem[]
+
+  @@unique([userId, externalKey])
+  @@index([userId, normalizedName])
+}
+
+// ============================================================================
+// Meal Logs & Immutable Nutritional Snapshots
+// ============================================================================
+
+model MealLog {
+  id           String   @id @default(uuid()) @db.Uuid
+  userId       String   @db.Uuid
+  externalKey  String?
+  mealType     String
+  localDateKey String
+  loggedAt     DateTime @default(now())
+  notes        String?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  user  User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  items MealLogItem[]
+
+  @@unique([userId, externalKey])
+  @@index([userId, localDateKey])
+}
+
+model MealLogItem {
+  id                   String   @id @default(uuid()) @db.Uuid
+  mealLogId            String   @db.Uuid
+  foodId               String?
+  customFoodId         String?  @db.Uuid
+  foodNameSnapshot     String
+  quantity             Decimal  @db.Decimal(8, 2)
+  quantityUnit         String
+  quantityInGrams      Decimal  @db.Decimal(8, 2)
+  servingLabel         String?
+  calories             Decimal  @db.Decimal(8, 2)
+  protein              Decimal  @db.Decimal(8, 2)
+  carbohydrates        Decimal  @db.Decimal(8, 2)
+  fat                  Decimal  @db.Decimal(8, 2)
+  fiber                Decimal  @db.Decimal(8, 2)
+  sugar                Decimal  @db.Decimal(8, 2)
+  isCustomFoodSnapshot Boolean  @default(false)
+  isVerifiedSnapshot   Boolean  @default(false)
+  createdAt            DateTime @default(now())
+
+  mealLog    MealLog     @relation(fields: [mealLogId], references: [id], onDelete: Cascade)
+  food       Food?       @relation(fields: [foodId], references: [id], onDelete: SetNull)
+  customFood CustomFood? @relation(fields: [customFoodId], references: [id], onDelete: Restrict)
+
+  @@index([mealLogId])
+  @@index([foodId])
+  @@index([customFoodId])
+}
+
+model FoodPreference {
+  id                String   @id @default(uuid()) @db.Uuid
+  userId            String   @unique @db.Uuid
+  favoriteFoodIds   String[]
+  recentSearches    String[]
+  preferredCuisines String[]
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+// ============================================================================
+// Wellness Tracking Logs
+// ============================================================================
+
+model WeightLog {
+  id           String   @id @default(uuid()) @db.Uuid
+  userId       String   @db.Uuid
+  externalKey  String?
+  localDateKey String
+  weightKg     Decimal  @db.Decimal(6, 2)
+  bodyFatPct   Decimal? @db.Decimal(5, 2)
+  muscleMassKg Decimal? @db.Decimal(6, 2)
+  createdAt    DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, localDateKey])
+  @@unique([userId, externalKey])
+  @@index([userId, localDateKey])
+}
+
+model HydrationLog {
+  id           String   @id @default(uuid()) @db.Uuid
+  userId       String   @db.Uuid
+  externalKey  String?
+  localDateKey String
+  amountMl     Int
+  label        String
+  loggedAt     DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, externalKey])
+  @@index([userId, localDateKey])
+}
+
+model WorkoutLog {
+  id             String   @id @default(uuid()) @db.Uuid
+  userId         String   @db.Uuid
+  externalKey    String?
+  title          String
+  type           String
+  durationMin    Int
+  caloriesBurned Int
+  intensity      String
+  localDateKey   String
+  loggedAt       DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, externalKey])
+  @@index([userId, localDateKey])
+}
+
+model SleepLog {
+  id            String   @id @default(uuid()) @db.Uuid
+  userId        String   @db.Uuid
+  externalKey   String?
+  localDateKey  String
+  durationHours Decimal  @db.Decimal(4, 2)
+  score         Int
+  deepMin       Int
+  remMin        Int
+  lightMin      Int
+  awakeMin      Int
+  bedtime       String
+  wakeTime      String
+  createdAt     DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, localDateKey])
+  @@unique([userId, externalKey])
+  @@index([userId, localDateKey])
+}
+
+// ============================================================================
+// Intelligent Meal Planner (Milestone 7)
+// ============================================================================
+
+model MealPlan {
+  id           String   @id @default(uuid()) @db.Uuid
+  userId       String   @db.Uuid
+  name         String
+  startDateKey String
+  durationDays Int
+  status       String   @default("active")
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  user         User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  plannedMeals PlannedMeal[]
+  groceryList  GroceryList?
+
+  @@index([userId, startDateKey])
+}
+
+model PlannedMeal {
+  id           String   @id @default(uuid()) @db.Uuid
+  mealPlanId   String   @db.Uuid
+  dateKey      String
+  mealType     String
+  recipeId     String
+  title        String
+  servings     Decimal  @db.Decimal(6, 2)
+  isPrepared   Boolean  @default(false)
+  loggedMealId String?  @db.Uuid
+  calories     Decimal  @db.Decimal(8, 2)
+  protein      Decimal  @db.Decimal(8, 2)
+  carbs        Decimal  @db.Decimal(8, 2)
+  fat          Decimal  @db.Decimal(8, 2)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  mealPlan MealPlan @relation(fields: [mealPlanId], references: [id], onDelete: Cascade)
+
+  @@index([mealPlanId, dateKey])
+}
+
+model GroceryList {
+  id         String   @id @default(uuid()) @db.Uuid
+  userId     String   @db.Uuid
+  mealPlanId String   @unique @db.Uuid
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  user     User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  mealPlan MealPlan      @relation(fields: [mealPlanId], references: [id], onDelete: Cascade)
+  items    GroceryItem[]
+
+  @@index([userId])
+}
+
+model GroceryItem {
+  id               String  @id @default(uuid()) @db.Uuid
+  groceryListId    String  @db.Uuid
+  name             String
+  quantity         Decimal @db.Decimal(8, 2)
+  unit             String
+  category         String
+  isPurchased      Boolean @default(false)
+  estimatedCostInr Decimal @default(0) @db.Decimal(8, 2)
+
+  groceryList GroceryList @relation(fields: [groceryListId], references: [id], onDelete: Cascade)
+
+  @@index([groceryListId])
+}
+
+// ============================================================================
+// AI Health Coach Conversations (Milestone 8.1)
+// ============================================================================
+
+model AIConversation {
+  id        String   @id @default(uuid()) @db.Uuid
+  userId    String   @db.Uuid
+  title     String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user     User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  messages AIMessage[]
+
+  @@index([userId, updatedAt])
+}
+
+model AIMessage {
+  id             String   @id @default(uuid()) @db.Uuid
+  conversationId String   @db.Uuid
+  role           String
+  content        String   @db.Text
+  metadataJson   Json?
+  createdAt      DateTime @default(now())
+
+  conversation AIConversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+
+  @@index([conversationId, createdAt])
+}
+
+// ============================================================================
+// Health Intelligence Engine (Milestone 8.2)
+// ============================================================================
+
+model HealthInsight {
+  id                String    @id @default(uuid()) @db.Uuid
+  userId            String    @db.Uuid
+  candidateKey      String
+  dateKey           String
+  category          String
+  title             String
+  summary           String    @db.Text
+  priority          String
+  evidenceJson      Json
+  recommendedAction String?
+  destination       String
+  status            String    @default("active")
+  generatedAt       DateTime  @default(now())
+  expiresAt         DateTime?
+  completedAt       DateTime?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, candidateKey])
+  @@index([userId, status, dateKey])
+}
+
+model HealthBriefing {
+  id             String   @id @default(uuid()) @db.Uuid
+  userId         String   @db.Uuid
+  dateKey        String
+  summary        String   @db.Text
+  structuredData Json
+  aiSource       String   @default("deterministic-fallback")
+  aiModel        String?
+  generatedAt    DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, dateKey])
+  @@index([userId, dateKey])
+}
+
+// ============================================================================
+// Adaptive Goals, Habits & Coaching (Milestone 8.3)
+// ============================================================================
+
+model UserGoal {
+  id           String   @id @default(uuid()) @db.Uuid
+  userId       String   @db.Uuid
+  title        String
+  description  String   @default("")
+  category     String
+  targetValue  Decimal? @db.Decimal(10, 2)
+  unit         String?
+  frequency    String   @default("daily")
+  startDateKey String
+  targetDateKey String?
+  currentValue Decimal? @db.Decimal(10, 2)
+  status       String   @default("active")
+  priority     String   @default("medium")
+  linkedMetric String?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, status])
+  @@index([userId, category])
+}
+
+model UserHabit {
+  id            String   @id @default(uuid()) @db.Uuid
+  userId        String   @db.Uuid
+  title         String
+  description   String   @default("")
+  category      String
+  frequency     String   @default("daily")
+  scheduleJson  Json?
+  targetValue   Decimal? @db.Decimal(8, 2)
+  unit          String?
+  preferredTime String?
+  startDateKey  String
+  status        String   @default("active")
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  user     User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  checkIns HabitCheckIn[]
+
+  @@index([userId, status])
+}
+
+model HabitCheckIn {
+  id          String    @id @default(uuid()) @db.Uuid
+  habitId     String    @db.Uuid
+  userId      String    @db.Uuid
+  dateKey     String
+  status      String
+  actualValue Decimal?  @db.Decimal(8, 2)
+  note        String?
+  completedAt DateTime?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  habit UserHabit @relation(fields: [habitId], references: [id], onDelete: Cascade)
+  user  User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([habitId, dateKey])
+  @@index([userId, dateKey])
+}
+
+model CoachingRecommendation {
+  id              String    @id @default(uuid()) @db.Uuid
+  userId          String    @db.Uuid
+  candidateKey    String
+  category        String
+  title           String
+  explanation     String    @db.Text
+  evidenceJson    Json
+  suggestedAction String
+  status          String    @default("pending")
+  createdAt       DateTime  @default(now())
+  expiresAt       DateTime?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, candidateKey])
+  @@index([userId, status])
+}
+
+// ============================================================================
+// Unified Personalization & AI Memory (Milestone 8.5)
+// ============================================================================
+
+model UserPersonalizationPreference {
+  id         String   @id @default(uuid()) @db.Uuid
+  userId     String   @db.Uuid
+  key        String
+  valueJson  Json
+  source     String   @default("user")
+  confidence Float    @default(1)
+  isExplicit Boolean  @default(true)
+  enabled    Boolean  @default(true)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, key])
+  @@index([userId, enabled])
+}
+
+model RecommendationFeedback {
+  id                String   @id @default(uuid()) @db.Uuid
+  userId            String   @db.Uuid
+  recommendationKey String
+  feedbackType      String
+  createdAt         DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, recommendationKey])
+  @@index([userId, feedbackType])
+}
+
+// ============================================================================
+// Autonomous Health Assistant & Notifications (Milestone 8.6)
+// ============================================================================
+
+model AssistantActionProposal {
+  id             String    @id @default(uuid()) @db.Uuid
+  userId         String    @db.Uuid
+  actionKey      String
+  actionType     String
+  title          String
+  reason         String    @db.Text
+  expectedChange String    @default("")
+  payloadJson    Json
+  status         String    @default("pending")
+  executionError String?
+  executedAt     DateTime?
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, actionKey])
+  @@index([userId, status])
+}
+
+model AppNotification {
+  id              String    @id @default(uuid()) @db.Uuid
+  userId          String    @db.Uuid
+  notificationKey String
+  type            String
+  title           String
+  body            String    @db.Text
+  priority        String    @default("medium")
+  destination     String    @default("/")
+  isRead          Boolean   @default(false)
+  isDismissed     Boolean   @default(false)
+  expiresAt       DateTime?
+  createdAt       DateTime  @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, notificationKey])
+  @@index([userId, isDismissed, isRead])
+}
+
+// ============================================================================
+// Idempotent LocalStorage Migration Audit Table
+// ============================================================================
+
+model DataMigrationRecord {
+  id               String   @id @default(uuid()) @db.Uuid
+  userId           String   @db.Uuid
+  migrationKey     String
+  migrationVersion Int      @default(1)
+  status           String
+  reportJson       Json
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, migrationKey])
+  @@index([userId])
+}

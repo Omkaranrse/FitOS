@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="none">
+  <defs>
+    <radialGradient id="bg" cx="65%" cy="28%" r="85%">
+      <stop offset="0%" stop-color="#F7F5EE"/>
+      <stop offset="100%" stop-color="#E8E4DA"/>
+    </radialGradient>
+    <radialGradient id="plate" cx="38%" cy="32%" r="70%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#EAE6DC"/>
+    </radialGradient>
+    <filter id="shadow" x="-15%" y="-15%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#26382E" flood-opacity="0.13"/>
+    </filter>
+    <linearGradient id="chicken" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#E3CEB1"/>
+      <stop offset="100%" stop-color="#C6A67D"/>
+    </linearGradient>
+    <linearGradient id="sweet" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#DF9A68"/>
+      <stop offset="100%" stop-color="#C27545"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="400" fill="url(#bg)"/>
+  <circle cx="70" cy="70" r="88" fill="#D8C6AE" opacity="0.28"/>
+  <circle cx="335" cy="330" r="95" fill="#DCE8DC" opacity="0.45"/>
+  <g filter="url(#shadow)">
+    <circle cx="200" cy="200" r="134" fill="url(#plate)" stroke="#FFFFFF" stroke-width="5"/>
+  </g>
+  <circle cx="200" cy="200" r="108" fill="#F8F6F1" stroke="#E6E1D6" stroke-width="2"/>
+  <!-- Broccolini stems -->
+  <g stroke="#5F805E" stroke-width="7" stroke-linecap="round">
+    <path d="M210 218 Q232 162 248 134"/>
+    <path d="M226 226 Q254 180 272 154"/>
+    <path d="M196 208 Q210 156 220 124"/>
+  </g>
+  <g fill="#3E5C42">
+    <circle cx="248" cy="130" r="15"/><circle cx="236" cy="138" r="10"/>
+    <circle cx="272" cy="150" r="14"/><circle cx="262" cy="160" r="9"/>
+    <circle cx="220" cy="122" r="14"/><circle cx="210" cy="132" r="9"/>
+  </g>
+  <!-- Roasted sweet potato cubes -->
+  <g fill="url(#sweet)">
+    <rect x="132" y="216" width="38" height="36" rx="10" transform="rotate(-12 151 234)"/>
+    <rect x="174" y="238" width="36" height="34" rx="10" transform="rotate(14 192 255)"/>
+    <rect x="218" y="230" width="34" height="32" rx="9" transform="rotate(-8 235 246)"/>
+    <rect x="150" y="254" width="32" height="28" rx="8" transform="rotate(6 166 268)"/>
+  </g>
+  <!-- Herb chicken -->
+  <ellipse cx="176" cy="176" rx="58" ry="38" transform="rotate(-24 176 176)" fill="url(#chicken)"/>
+  <g stroke="#9D7A50" stroke-width="3" stroke-linecap="round" opacity="0.5">
+    <path d="M148 168 L168 188"/>
+    <path d="M170 154 L192 178"/>
+    <path d="M194 146 L210 166"/>
+  </g>
+  <!-- Herbs -->
+  <g fill="#4F6E52">
+    <circle cx="162" cy="170" r="3"/><circle cx="182" cy="162" r="2.6"/><circle cx="196" cy="176" r="2.8"/>
+    <circle cx="172" cy="186" r="2.4"/><circle cx="152" cy="236" r="2.4"/><circle cx="232" cy="242" r="2.6"/>
+  </g>
+  <!-- Tahini swirl -->
+  <path d="M118 228 Q166 202 204 226 T274 216" stroke="#EFE6D5" stroke-width="6" stroke-linecap="round" fill="none" opacity="0.9"/>
+</svg>
