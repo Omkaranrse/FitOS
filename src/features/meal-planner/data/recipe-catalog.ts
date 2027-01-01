@@ -180,7 +180,7 @@ export const RECIPE_CATALOG: RecipeDefinition[] = [
     cookMinutes: 20,
     baseServings: 1,
     budgetTier: "budget_friendly",
-    thumbnail: "/images/meals/lunch.svg",
+    thumbnail: "/images/meals/lunch.jpg",
     ingredients: [
       { foodId: "dal-moong-cooked", label: "Yellow Moong Dal (Cooked)", quantityGrams: 220, unit: "g", groceryCategory: "Pulses", estimatedCostInr: 24 },
       { foodId: "grn-white-rice-cooked", label: "White Rice (Cooked)", quantityGrams: 180, unit: "g", groceryCategory: "Grains", estimatedCostInr: 12 },
@@ -203,7 +203,7 @@ export const RECIPE_CATALOG: RecipeDefinition[] = [
     cookMinutes: 15,
     baseServings: 1,
     budgetTier: "moderate",
-    thumbnail: "/images/meals/lunch.svg",
+    thumbnail: "/images/meals/lunch.jpg",
     ingredients: [
       { foodId: "pan-paneer-bhurji", label: "Paneer Bhurji", quantityGrams: 180, unit: "g", groceryCategory: "Dairy", estimatedCostInr: 62 },
       { foodId: "ind-chapati-wheat", label: "Whole Wheat Roti", quantityGrams: 70, unit: "g", groceryCategory: "Grains", estimatedCostInr: 10 },
@@ -226,7 +226,7 @@ export const RECIPE_CATALOG: RecipeDefinition[] = [
     cookMinutes: 25,
     baseServings: 1,
     budgetTier: "budget_friendly",
-    thumbnail: "/images/meals/lunch.svg",
+    thumbnail: "/images/meals/lunch.jpg",
     ingredients: [
       { foodId: "dal-rajma-curry", label: "Rajma Masala", quantityGrams: 220, unit: "g", groceryCategory: "Pulses", estimatedCostInr: 28 },
       { foodId: "grn-brown-rice-cooked", label: "Brown Rice (Cooked)", quantityGrams: 180, unit: "g", groceryCategory: "Grains", estimatedCostInr: 16 },
@@ -248,7 +248,7 @@ export const RECIPE_CATALOG: RecipeDefinition[] = [
     cookMinutes: 20,
     baseServings: 1,
     budgetTier: "budget_friendly",
-    thumbnail: "/images/meals/lunch.svg",
+    thumbnail: "/images/meals/lunch.jpg",
     ingredients: [
       { foodId: "dal-chana-masala", label: "Chole Masala", quantityGrams: 210, unit: "g", groceryCategory: "Pulses", estimatedCostInr: 26 },
       { foodId: "ind-chapati-wheat", label: "Whole Wheat Roti", quantityGrams: 70, unit: "g", groceryCategory: "Grains", estimatedCostInr: 10 },
@@ -271,7 +271,7 @@ export const RECIPE_CATALOG: RecipeDefinition[] = [
     cookMinutes: 20,
     baseServings: 1,
     budgetTier: "budget_friendly",
-    thumbnail: "/images/meals/lunch.svg",
+    thumbnail: "/images/meals/lunch.jpg",
     ingredients: [
       { foodId: "grn-dal-khichdi", label: "Dal Khichdi (Cooked)", quantityGrams: 280, unit: "g", groceryCategory: "Grains", estimatedCostInr: 26 },
       { foodId: "dai-curd-plain", label: "Plain Curd", quantityGrams: 150, unit: "g", groceryCategory: "Dairy", estimatedCostInr: 14 },
@@ -292,7 +292,7 @@ export const RECIPE_CATALOG: RecipeDefinition[] = [
     cookMinutes: 18,
     baseServings: 1,
     budgetTier: "budget_friendly",
-    thumbnail: "/images/meals/lunch.svg",
+    thumbnail: "/images/meals/lunch.jpg",
     ingredients: [
       { foodId: "soy-chunks-cooked", label: "Boiled Soya Chunks", quantityGrams: 150, unit: "g", groceryCategory: "Protein", estimatedCostInr: 20 },
       { foodId: "grn-white-rice-cooked", label: "White Rice (Cooked)", quantityGrams: 180, unit: "g", groceryCategory: "Grains", estimatedCostInr: 12 },
@@ -315,7 +315,7 @@ export const RECIPE_CATALOG: RecipeDefinition[] = [
     cookMinutes: 15,
     baseServings: 1,
     budgetTier: "flexible",
-    thumbnail: "/images/meals/lunch.svg",
+    thumbnail: "/images/meals/lunch.jpg",
     ingredients: [
       { foodId: "grn-quinoa-cooked", label: "Quinoa (Cooked)", quantityGrams: 150, unit: "g", groceryCategory: "Grains", estimatedCostInr: 38 },
       { foodId: "soy-tofu-firm", label: "Firm Tofu", quantityGrams: 100, unit: "g", groceryCategory: "Protein", estimatedCostInr: 35 },
@@ -340,7 +340,7 @@ export const RECIPE_CATALOG: RecipeDefinition[] = [
     cookMinutes: 0,
     baseServings: 1,
     budgetTier: "budget_friendly",
-    thumbnail: "/images/meals/snack.svg",
+    thumbnail: "/images/meals/snack.jpg",
     ingredients: [
       { foodId: "snk-roasted-chana", label: "Roasted Chana", quantityGrams: 40, unit: "g", groceryCategory: "Pulses", estimatedCostInr: 10 },
     ],
@@ -357,7 +357,7 @@ export const RECIPE_CATALOG: RecipeDefinition[] = [
     cookMinutes: 0,
     baseServings: 1,
     budgetTier: "budget_friendly",
-    thumbnail: "/images/meals/snack.svg",
+    thumbnail: "/images/meals/snack.jpg",
     ingredients: [
       { foodId: "dai-curd-plain", label: "Plain Curd", quantityGrams: 150, unit: "g", groceryCategory: "Dairy", estimatedCostInr: 14 },
       { foodId: "frt-apple", label: "Apple", quantityGrams: 100, unit: "g", groceryCategory: "Fruits", estimatedCostInr: 18 },
@@ -375,7 +375,7 @@ export const RECIPE_CATALOG: RecipeDefinition[] = [
     cookMinutes: 4,
     baseServings: 1,
     budgetTier: "moderate",
-    thumbnail: "/images/meals/snack.svg",
+    thumbnail: "/images/meals/snack.jpg",
     ingredients: [
       { foodId: "snk-makhana-roasted", label: "Roasted Makhana", quantityGrams: 25, unit: "g", groceryCategory: "Pantry", estimatedCostInr: 22 },
       { foodId: "nut-almonds", label: "Almonds", quantityGrams: 12, unit: "g", groceryCategory: "Nuts & Seeds", estimatedCostInr: 12 },
@@ -393,7 +393,7 @@ export const RECIPE_CATALOG: RecipeDefinition[] = [
     cookMinutes: 0,
     baseServings: 1,
     budgetTier: "budget_friendly",
-    thumbnail: "/images/meals/snack.svg",
+    thumbnail: "/images/meals/snack.jpg",
     ingredients: [
       { foodId: "dai-buttermilk", label: "Buttermilk (Chaas)", quantityGrams: 250, unit: "ml", groceryCategory: "Dairy", estimatedCostInr: 10 },
       { foodId: "snk-roasted-chana", label: "Roasted Chana", quantityGrams: 30, unit: "g", groceryCategory: "Pulses", estimatedCostInr: 8 },
@@ -411,7 +411,7 @@ export const RECIPE_CATALOG: RecipeDefinition[] = [
     cookMinutes: 0,
     baseServings: 1,
     budgetTier: "moderate",
-    thumbnail: "/images/meals/snack.svg",
+    thumbnail: "/images/meals/snack.jpg",
     ingredients: [
       { foodId: "pan-paneer-lowfat", label: "Low-Fat Paneer", quantityGrams: 75, unit: "g", groceryCategory: "Dairy", estimatedCostInr: 36 },
       { foodId: "veg-cucumber-raw", label: "Cucumber", quantityGrams: 80, unit: "g", groceryCategory: "Vegetables", estimatedCostInr: 5 },
@@ -431,7 +431,7 @@ export const RECIPE_CATALOG: RecipeDefinition[] = [
     cookMinutes: 20,
     baseServings: 1,
     budgetTier: "budget_friendly",
-    thumbnail: "/images/meals/dinner.svg",
+    thumbnail: "/images/meals/dinner.jpg",
     ingredients: [
       { foodId: "dal-masoor-cooked", label: "Masoor Dal (Cooked)", quantityGrams: 200, unit: "g", groceryCategory: "Pulses", estimatedCostInr: 22 },
       { foodId: "veg-bhindi-sabzi", label: "Bhindi Sabzi", quantityGrams: 130, unit: "g", groceryCategory: "Vegetables", estimatedCostInr: 20 },
@@ -454,7 +454,7 @@ export const RECIPE_CATALOG: RecipeDefinition[] = [
     cookMinutes: 20,
     baseServings: 1,
     budgetTier: "moderate",
-    thumbnail: "/images/meals/dinner.svg",
+    thumbnail: "/images/meals/dinner.jpg",
     ingredients: [
       { foodId: "pan-palak-paneer", label: "Palak Paneer", quantityGrams: 220, unit: "g", groceryCategory: "Dairy", estimatedCostInr: 68 },
       { foodId: "ind-chapati-wheat", label: "Whole Wheat Roti", quantityGrams: 70, unit: "g", groceryCategory: "Grains", estimatedCostInr: 10 },
@@ -476,7 +476,7 @@ export const RECIPE_CATALOG: RecipeDefinition[] = [
     cookMinutes: 18,
     baseServings: 1,
     budgetTier: "budget_friendly",
-    thumbnail: "/images/meals/dinner.svg",
+    thumbnail: "/images/meals/dinner.jpg",
     ingredients: [
       { foodId: "soy-chunks-cooked", label: "Boiled Soya Chunks", quantityGrams: 150, unit: "g", groceryCategory: "Protein", estimatedCostInr: 20 },
       { foodId: "veg-mixed-sabzi", label: "Mixed Vegetable Sabzi", quantityGrams: 130, unit: "g", groceryCategory: "Vegetables", estimatedCostInr: 18 },
@@ -498,7 +498,7 @@ export const RECIPE_CATALOG: RecipeDefinition[] = [
     cookMinutes: 18,
     baseServings: 1,
     budgetTier: "budget_friendly",
-    thumbnail: "/images/meals/dinner.svg",
+    thumbnail: "/images/meals/dinner.jpg",
     ingredients: [
       { foodId: "grn-dal-khichdi", label: "Dal Khichdi (Cooked)", quantityGrams: 260, unit: "g", groceryCategory: "Grains", estimatedCostInr: 24 },
       { foodId: "veg-broccoli-cooked", label: "Steamed Broccoli", quantityGrams: 100, unit: "g", groceryCategory: "Vegetables", estimatedCostInr: 22 },
@@ -520,7 +520,7 @@ export const RECIPE_CATALOG: RecipeDefinition[] = [
     cookMinutes: 20,
     baseServings: 1,
     budgetTier: "moderate",
-    thumbnail: "/images/meals/dinner.svg",
+    thumbnail: "/images/meals/dinner.jpg",
     ingredients: [
       { foodId: "int-chicken-breast-cooked", label: "Grilled Chicken Breast", quantityGrams: 140, unit: "g", groceryCategory: "Protein", estimatedCostInr: 65 },
       { foodId: "grn-sweet-potato-cooked", label: "Roasted Sweet Potato", quantityGrams: 150, unit: "g", groceryCategory: "Vegetables", estimatedCostInr: 18 },

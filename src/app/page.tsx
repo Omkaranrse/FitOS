@@ -10,6 +10,7 @@ import { DailyFocusStrip } from "@/features/coaching/components/daily-focus-stri
 import { Button } from "@/components/ui/button";
 import { MealLogDialog } from "@/features/nutrition/components/meal-log-dialog";
 import { useWellness } from "@/features/wellness/wellness-provider";
+import { useToast } from "@/components/shared/toast-provider";
 import { getGreeting } from "@/lib/utils";
 import { CalorieMacrosCard } from "@/features/overview/calorie-macros-card";
 import { WaterTrackerCard } from "@/features/overview/water-tracker-card";
@@ -21,6 +22,7 @@ import { SleepSnapshotCard } from "@/features/overview/sleep-snapshot-card";
 
 export default function OverviewPage() {
   const { state, addWater } = useWellness();
+  const { showToast } = useToast();
   const greeting = getGreeting();
 
   return (
@@ -46,7 +48,10 @@ export default function OverviewPage() {
           <Button
             variant="outline"
             size="default"
-            onClick={() => addWater(250, "Quick Glass")}
+            onClick={() => {
+              addWater(250, "Quick Glass");
+              showToast("Added 250 ml water");
+            }}
           >
             <Droplets className="h-4 w-4 text-[#000000]" />
             +250 ml Water

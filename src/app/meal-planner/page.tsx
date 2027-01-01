@@ -98,7 +98,7 @@ function mapCloudPlan(cp: CloudMealPlanRecord): MealPlanRecord {
         isPrepared: pm.isPrepared,
         loggedMealId: pm.loggedMealId,
         nutrition,
-        thumbnail: recipe?.thumbnail ?? "/images/meals/lunch.svg",
+        thumbnail: recipe?.thumbnail ?? "/images/meals/lunch.jpg",
       };
     }),
   };

@@ -5,9 +5,9 @@ export const MOCK_DATA_NOTICE =
 
 export const MEAL_THUMBNAILS: Record<MealCategory, string> = {
   breakfast: "/images/meals/breakfast.png",
-  lunch: "/images/meals/lunch.svg",
-  dinner: "/images/meals/dinner.svg",
-  snack: "/images/meals/snack.svg",
+  lunch: "/images/meals/lunch.jpg",
+  dinner: "/images/meals/dinner.jpg",
+  snack: "/images/meals/snack.jpg",
 };
 
 function buildWeightSeries(): WeightEntry[] {

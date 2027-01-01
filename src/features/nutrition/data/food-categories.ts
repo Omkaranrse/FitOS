@@ -19,7 +19,7 @@ export const FOOD_CATEGORIES: FoodCategoryMeta[] = [
 
 export const MEAL_TYPE_META: Record<MealType, { label: string; defaultTime: string; thumbnail: string }> = {
   breakfast: { label: "Breakfast", defaultTime: "08:30", thumbnail: "/images/meals/breakfast.png" },
-  lunch: { label: "Lunch", defaultTime: "13:00", thumbnail: "/images/meals/lunch.svg" },
-  dinner: { label: "Dinner", defaultTime: "19:30", thumbnail: "/images/meals/dinner.svg" },
-  snack: { label: "Snacks", defaultTime: "16:30", thumbnail: "/images/meals/snack.svg" },
+  lunch: { label: "Lunch", defaultTime: "13:00", thumbnail: "/images/meals/lunch.jpg" },
+  dinner: { label: "Dinner", defaultTime: "19:30", thumbnail: "/images/meals/dinner.jpg" },
+  snack: { label: "Snacks", defaultTime: "16:30", thumbnail: "/images/meals/snack.jpg" },
 };

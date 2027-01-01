@@ -101,7 +101,7 @@ export const NAV_ITEMS: NavItem[] = [
     href: "/coach",
     icon: Sparkles,
     group: "insights",
-    description: "Guided mock wellness chat",
+    description: "Live Groq-powered health coach",
   },
   {
     label: "Progress",

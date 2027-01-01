@@ -100,7 +100,7 @@ export function TopNav({ onOpenMobileMenu }: { onOpenMobileMenu: () => void }) {
     .toUpperCase();
 
   return (
-    <header className="sticky top-0 z-30 border-b border-[#000000]/[0.06] bg-[#FFFFFF] ">
+    <header className="sticky top-0 z-30 border-b border-[#000000] bg-[#FFFFFF]">
       <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
         {/* Left: Mobile toggle + date */}
         <div className="flex items-center gap-3">

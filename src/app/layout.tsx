@@ -4,6 +4,7 @@ import "./globals.css";
 import { WellnessProvider } from "@/features/wellness/wellness-provider";
 import { AuthSessionProvider } from "@/components/providers/auth-session-provider";
 import { TooltipProvider } from "@/components/ui/tooltip";
+import { ToastProvider } from "@/components/shared/toast-provider";
 
 const geist = Geist({
   variable: "--font-geist",
@@ -35,7 +36,9 @@ export default function RootLayout({
       <body className="fitos-backdrop min-h-full bg-[#FFFFFF] text-[#000000]">
         <AuthSessionProvider>
           <WellnessProvider>
-            <TooltipProvider delayDuration={180}>{children}</TooltipProvider>
+            <TooltipProvider delayDuration={180}>
+              <ToastProvider>{children}</ToastProvider>
+            </TooltipProvider>
           </WellnessProvider>
         </AuthSessionProvider>
       </body>

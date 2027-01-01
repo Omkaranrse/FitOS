@@ -8,10 +8,12 @@ import { GlassCard } from "@/components/shared/glass-card";
 import { SectionHeader } from "@/components/shared/section-header";
 import { Button } from "@/components/ui/button";
 import { useWellness } from "@/features/wellness/wellness-provider";
+import { useToast } from "@/components/shared/toast-provider";
 import { formatMlToLiters } from "@/lib/utils";
 
 export function WaterTrackerCard() {
   const { state, waterTotalMl, waterPct, addWater, undoLastWater } = useWellness();
+  const { showToast } = useToast();
   const remaining = Math.max(0, state.goals.waterMl - waterTotalMl);
 
   return (
@@ -88,7 +90,10 @@ export function WaterTrackerCard() {
         <Button
           size="sm"
           variant="secondary"
-          onClick={() => addWater(250, "Small Glass")}
+          onClick={() => {
+            addWater(250, "Small Glass");
+            showToast("Added 250 ml water");
+          }}
           className="flex-1"
         >
           <Plus className="h-3.5 w-3.5" />
@@ -97,7 +102,10 @@ export function WaterTrackerCard() {
         <Button
           size="sm"
           variant="default"
-          onClick={() => addWater(500, "Water Bottle")}
+          onClick={() => {
+            addWater(500, "Water Bottle");
+            showToast("Added 500 ml water");
+          }}
           className="flex-1"
         >
           <Plus className="h-3.5 w-3.5" />

@@ -22,7 +22,7 @@ export function GlassCard({
     return (
       <div
         className={cn(
-          "glass-panel rounded-[24px] p-5 sm:p-6",
+          "glass-panel rounded-[20px] p-6",
           hover && "glass-panel-hover",
           className
         )}
